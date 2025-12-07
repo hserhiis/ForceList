@@ -6,3 +6,9 @@
 //
 
 import Foundation
+
+protocol NewTaskModalViewDelegate: AnyObject {
+    
+    func didCloseModal()
+    
+}

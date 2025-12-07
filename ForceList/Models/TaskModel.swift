@@ -6,15 +6,26 @@
 //
 
 import UIKit
+import RealmSwift
 
-struct ModalData {
+struct Task {
+    
+    let id: String
     
     let text: String
     
-    let category: String
+    let category: Category
     
     let date: Date
     
-    let isCompelte: Bool
+    var isComplete: Bool
     
+}
+
+class LocalTask: Object {
+    @Persisted(primaryKey: true) var _id: String
+    @Persisted var text = ""
+    @Persisted var category = Category.study
+    @Persisted var createdDate = Date()
+    @Persisted var isComplete = false
 }

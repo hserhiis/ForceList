@@ -6,3 +6,11 @@
 //
 
 import Foundation
+
+protocol TaskTableViewCellDelegate: AnyObject {
+    
+    func willUpdateTask(with task: Task)
+    
+    func willCheckTask(with id: String, isComplete: Bool)
+    
+}

@@ -9,23 +9,27 @@ import UIKit
 
 class NewTaskViewController: UIViewController, NewTaskModalViewDelegate {
     
-    var taskManager = TaskManager()
     
     lazy var modalView: NewTaskModalView = {
         let width = view.frame.width - CGFloat(30)
         let height = CGFloat(470)
         let frame = CGRect(x: 15, y: view.center.y - (height / 2), width: width, height: height)
-        let modal = NewTaskModalView(frame: frame)
+        let modal = NewTaskModalView(frame: frame, task: task)
         modal.delegate = self
         return modal
     }()
     
-    init() {
+    private var task: Task?
+    
+    init(task: Task? = nil) {
         super.init(nibName: nil, bundle: nil)
         
         modalTransitionStyle = .crossDissolve
         
         modalPresentationStyle = .overFullScreen
+        
+        self.task = task
+        
     }
     
     required init?(coder: NSCoder) {
@@ -37,21 +41,20 @@ class NewTaskViewController: UIViewController, NewTaskModalViewDelegate {
 
         view.backgroundColor = .black.withAlphaComponent(0.9)
         
+        modalView.transform = CGAffineTransform(scaleX: 0, y: 0)
+        
         view.addSubview(modalView)
     }
     
-    func didCloseModal() {
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
         
-        dismiss(animated: true)
-        
+        UIView.animate(withDuration: 0.50, delay: 0, usingSpringWithDamping: 0.7, initialSpringVelocity: 3, options: [.curveEaseOut]) {
+            self.modalView.transform = CGAffineTransform.identity
+        }
     }
     
-    func didSubmitModal(with data: ModalData) {
-         
-        taskManager.setText(with: data.text)
-        taskManager.setCategory(with: data.category)
-        
-        taskManager.addTask()
+    func didCloseModal() {
         
         dismiss(animated: true)
         
